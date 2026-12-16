@@ -27,7 +27,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "NexGenCode | Full-Stack Developer Portfolio",
+  title: "Zeddicodes | Full-Stack Developer Portfolio",
   description:
     "Portfolio showcasing expertise in full-stack web, mobile, and end-to-end development",
   keywords: [
@@ -35,21 +35,20 @@ export const metadata: Metadata = {
     "web development",
     "mobile development",
     "portfolio",
-    "NexGenCode",
+    "Zeddicodes",
   ],
-  authors: [{ name: "NexGenCode" }],
+  authors: [{ name: "Odugu Emmanuel Chinagorom" }],
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://nexgencode.dev",
-    title: "NexGenCode | Full-Stack Developer Portfolio",
+    title: "Zeddicodes | Full-Stack Developer Portfolio",
     description:
       "Portfolio showcasing expertise in full-stack web, mobile, and end-to-end development",
-    siteName: "NexGenCode Portfolio",
+    siteName: "Zeddicodes Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "NexGenCode | Full-Stack Developer Portfolio",
+    title: "Zeddicodes | Full-Stack Developer Portfolio",
     description:
       "Portfolio showcasing expertise in full-stack web, mobile, and end-to-end development",
   },
@@ -67,7 +66,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           attribute="class"
           defaultTheme="system"
           enableSystem
-          storageKey="nexgencode-theme"
+          storageKey="zeddicodes-theme"
         >
           <div className="relative flex min-h-screen flex-col">
             <EnhancedScrollProgress variant="bar" position="top" />
