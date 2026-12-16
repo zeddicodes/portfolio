@@ -14,8 +14,8 @@ export function Footer() {
         <div className="flex flex-col items-center md:items-start gap-2">
           <Link
             href="/"
-            className="nexgencode-logo"
-            aria-label="NexGenCode - Home"
+            className="zeddicodes-logo"
+            aria-label="Zeddicodes - Home"
           >
             <span className="highlight">Nex</span>
             <span>Gen</span>

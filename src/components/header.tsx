@@ -24,8 +24,8 @@ export function Header() {
       <div className="container flex h-16 sm:h-18 items-center justify-between">
         <Link
           href="/"
-          className="nexgencode-logo"
-          aria-label="NexGenCode - Home"
+          className="zeddicodes-logo"
+          aria-label="Zeddicodes - Home"
         >
           <span className="highlight">Nex</span>
           <span>Gen</span>

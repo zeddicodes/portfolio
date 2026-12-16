@@ -4,7 +4,7 @@ import { ContactForm } from "@/components/form/contact";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact | NexGenCode Portfolio",
+  title: "Contact | Zeddicodes Portfolio",
   description:
     "Get in touch with me for project inquiries or collaboration opportunities",
   keywords: [

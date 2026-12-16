@@ -2,7 +2,7 @@ import ProjectsPageClient from "@/components/projectsPage";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Projects | NexGenCode Portfolio",
+  title: "Projects | Zeddicodes Portfolio",
   description:
     "Explore my projects across web, mobile, and end-to-end development",
   keywords: [

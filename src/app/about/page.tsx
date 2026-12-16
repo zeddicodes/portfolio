@@ -5,7 +5,7 @@ import { AnimatedSection } from "@/components/animatedSection";
 import { SkillsChart } from "@/components/chart/skill";
 
 export const metadata: Metadata = {
-  title: "About Me | NexGenCode Portfolio",
+  title: "About Me | Zeddicodes Portfolio",
   description:
     "Learn more about my background, skills, and experience as a full-stack developer",
   keywords: [
