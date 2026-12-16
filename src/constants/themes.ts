@@ -7,7 +7,7 @@ interface Theme {
 
 export const themes: Record<string, Theme> = {
   default: {
-    name: "NexGen Blue",
+    name: "Zeddicodes Blue",
     primary: "hsl(221.2 83.2% 53.3%)", // Higher contrast blue
     secondary: "hsl(215 27.9% 16.9%)",
     accent: "hsl(210 40% 96.1%)",
