@@ -28,24 +28,23 @@ export default function AboutPage() {
             About Me
           </h1>
           <p className="text-sm sm:text-base md:text-lg text-muted-foreground">
-            I&apos;m a passionate full-stack developer with expertise in web,
-            mobile, and end-to-end development. With over 8 years of experience,
-            I&apos;ve worked on a wide range of projects from startups to
-            enterprise applications.
+            I&apos;m a full-stack engineer based in Nigeria and the founder of
+            Zeddicodes, a software studio building scalable web, mobile and
+            desktop products for clients and of our own.
           </p>
           <p className="text-sm sm:text-base text-muted-foreground">
-            My approach combines technical excellence with a deep understanding
-            of user needs, creating solutions that are both powerful and
-            intuitive. I&apos;m constantly learning and exploring new
-            technologies to stay at the cutting edge of development.
+            My work spans the whole stack: React and Next.js interfaces, Go and
+            Python APIs, Rust tooling and React Native apps. I care about
+            performance, accessibility and shipping software that is actually
+            finished.
           </p>
         </div>
-        <div className="relative h-[300px] sm:h-[350px] md:h-[400px] rounded-lg overflow-hidden">
+        <div className="relative h-[300px] sm:h-[350px] md:h-[400px] rounded-lg overflow-hidden bg-[#0E0E10]">
           <Image
-            src="https://placehold.co/600x800"
-            alt="Professional portrait of me, a full-stack developer"
+            src="/zeddicodes-tile.png"
+            alt="Zeddicodes mark — a bone Z with a gold lightning bolt"
             fill
-            className="object-cover"
+            className="object-contain"
             priority
           />
         </div>

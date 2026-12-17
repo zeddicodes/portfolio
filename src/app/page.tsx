@@ -6,7 +6,6 @@ import { AnimatedText } from "@/components/animatedText";
 import { SkillsSection } from "@/components/section/skill";
 import { AnimatedSection } from "@/components/animatedSection";
 import { ProjectsShowcase } from "@/components/showcase";
-import { TestimonialsSection } from "@/components/section/testimonial";
 import { ContactCta } from "@/components/contact-cta";
 
 export default function HomePage() {
@@ -81,7 +80,6 @@ export default function HomePage() {
         </div>
       </AnimatedSection>
 
-      <TestimonialsSection />
       <ContactCta />
     </div>
   );

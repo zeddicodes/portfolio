@@ -27,9 +27,8 @@ export function Header() {
           className="zeddicodes-logo"
           aria-label="Zeddicodes - Home"
         >
-          <span className="highlight">Nex</span>
-          <span>Gen</span>
-          <span className="highlight">Code</span>
+          <span className="highlight">Zeddi</span>
+          <span>codes</span>
         </Link>
 
         <nav

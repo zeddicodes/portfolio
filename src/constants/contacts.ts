@@ -1,5 +1,5 @@
 const contacts = {
-  name: "Emmanuel Chinagorom",
+  name: "Odugu Emmanuel Chinagorom",
   email: {
     primary: "emmanuelforchinagorom@gmail.com",
     secondary: "emmanuelztrd@gmail.com",

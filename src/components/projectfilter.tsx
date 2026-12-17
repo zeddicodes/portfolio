@@ -6,24 +6,14 @@ import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
 import { Project, projects } from "@/constants/projectData";
 
-const categories = [
-  "All",
-  "Web",
-  "Mobile",
-  "E-commerce",
-  "Backend",
-  "AI",
-  "Real Estate",
-  "Task Management",
-  "Healthcare",
-];
+const categories = ["All", "Web", "Mobile", "Backend"];
 
 // Category mapping for filtering
 const categoryFilters: Record<string, (project: Project) => boolean> = {
   all: () => true,
   web: (project) =>
     project.technologies.some((tech) =>
-      ["next.js", "react", "tailwind css", "express"].some((t) =>
+      ["next.js", "react", "tailwind css", "vite"].some((t) =>
         tech.toLowerCase().includes(t)
       )
     ) || project.description.toLowerCase().includes("web"),
@@ -33,34 +23,17 @@ const categoryFilters: Record<string, (project: Project) => boolean> = {
         tech.toLowerCase().includes(t)
       )
     ) || project.description.toLowerCase().includes("mobile"),
-  "e-commerce": (project) =>
-    project.title.toLowerCase().includes("e-commerce") ||
-    project.description.toLowerCase().includes("e-commerce"),
   backend: (project) =>
     project.technologies.some((tech) =>
       [
-        "node.js",
-        "express",
-        "prisma",
-        "supabase",
-        "graphql",
-        "mongodb",
+        "rust",
+        "go",
         "postgresql",
+        "supabase",
+        "prisma",
+        "cloudflare workers",
       ].some((t) => tech.toLowerCase().includes(t))
     ) || project.description.toLowerCase().includes("backend"),
-  ai: (project) =>
-    project.technologies.includes("OpenAI API") ||
-    project.title.toLowerCase().includes("ai") ||
-    project.description.toLowerCase().includes("ai"),
-  "real estate": (project) =>
-    project.title.toLowerCase().includes("real estate") ||
-    project.description.toLowerCase().includes("real estate"),
-  "task management": (project) =>
-    project.title.toLowerCase().includes("task management") ||
-    project.description.toLowerCase().includes("task management"),
-  healthcare: (project) =>
-    project.title.toLowerCase().includes("healthcare") ||
-    project.description.toLowerCase().includes("healthcare"),
 };
 
 interface ProjectFilterProps {

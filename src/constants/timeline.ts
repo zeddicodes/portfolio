@@ -7,31 +7,31 @@ export interface TimelineItem {
 
 export const timeline: TimelineItem[] = [
   {
-    period: "2021 - Present",
-    title: "Senior Full-Stack Developer",
-    company: "TechInnovate Inc.",
+    period: "2026 — Now",
+    title: "Founder",
+    company: "Zeddicodes",
     description:
-      "Leading development of enterprise-level applications using Next.js, React Native, and AWS. Managing a team of 5 developers and implementing CI/CD pipelines.",
+      "Running a software studio building web, mobile and desktop products for clients and our own projects — from first sketch to deployed and maintained.",
   },
   {
-    period: "2018 - 2021",
-    title: "Full-Stack Developer",
-    company: "Digital Solutions Ltd.",
+    period: "2025 — 2026",
+    title: "Product engineering",
+    company: "Ekwe · Color Cookies · Brailer",
     description:
-      "Developed and maintained multiple web and mobile applications for clients across various industries. Implemented microservices architecture and containerization.",
+      "Built and shipped a voice translation app for Android and iOS, a colour palette tool, and a deterministic design compiler in Rust.",
   },
   {
-    period: "2016 - 2018",
-    title: "Frontend Developer",
-    company: "WebCraft Agency",
+    period: "2022",
+    title: "IP Locator",
+    company: "Personal project",
     description:
-      "Created responsive and interactive user interfaces for web applications using React, Angular, and Vue.js. Collaborated with designers to implement pixel-perfect designs.",
+      "Built a React and Leaflet app that looks up any IP address and pinpoints it on an interactive map with multiple basemaps.",
   },
   {
-    period: "2014 - 2016",
-    title: "Junior Web Developer",
-    company: "StartUp Ventures",
+    period: "2020",
+    title: "Started on GitHub",
+    company: "Open source",
     description:
-      "Built and maintained websites and web applications using HTML, CSS, JavaScript, and PHP. Worked in an agile environment with rapid iteration cycles.",
+      "Created my GitHub account and began building and publishing projects in public, learning across web, mobile and backend.",
   },
 ];

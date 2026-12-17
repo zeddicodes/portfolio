@@ -17,9 +17,8 @@ export function Footer() {
             className="zeddicodes-logo"
             aria-label="Zeddicodes - Home"
           >
-            <span className="highlight">Nex</span>
-            <span>Gen</span>
-            <span className="highlight">Code</span>
+            <span className="highlight">Zeddi</span>
+            <span>codes</span>
           </Link>
           <p className="text-xs sm:text-sm text-muted-foreground text-center md:text-left">
             Full-stack web, mobile, and end-to-end developer
