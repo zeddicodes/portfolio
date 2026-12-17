@@ -78,6 +78,7 @@ export const projects: Project[] = [
     image: "/projects/ip-locator.png",
     technologies: ["React", "TypeScript", "Vite", "Leaflet"],
     categories: ["web"],
+    demoUrl: "https://euphonious-sable-affca9.netlify.app",
     githubUrl: "https://github.com/zeddicodes/ip-locator",
     featured: false,
   },
