@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -16,6 +15,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/hooks/use-toast";
+import contacts from "@/constants/contacts";
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -33,8 +33,6 @@ const formSchema = z.object({
 });
 
 export function ContactForm() {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -46,29 +44,26 @@ export function ContactForm() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    setIsSubmitting(true);
-    const mailtoLink = `mailto:emmanuelforchinagorom@gmail.com?subject=${encodeURIComponent(
+    const mailtoLink = `mailto:${contacts.email.primary}?subject=${encodeURIComponent(
       values.subject
     )}&body=${encodeURIComponent(
       `Name: ${values.name}\nEmail: ${values.email}\n\n${values.message}`
     )}`;
-    // Simulate form submission
-    setTimeout(() => {
-      toast({
-        title: "Message sent!",
-        description: "Thank you for your message. I'll get back to you soon.",
-      });
-      form.reset();
-      setIsSubmitting(false);
-      window.location.href = mailtoLink;
-    }, 1500);
+
+    window.location.href = mailtoLink;
+    toast({
+      title: "Email draft opened",
+      description:
+        "Your email app should now be open with the message ready to send.",
+    });
+    form.reset();
   }
 
   return (
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="space-y-4 sm:space-y-6"
+        className="space-y-4 sm:space-y-5"
       >
         <FormField
           control={form.control}
@@ -145,19 +140,14 @@ export function ContactForm() {
           )}
         />
 
-        <Button type="submit" className="w-full mt-2" disabled={isSubmitting}>
-          {isSubmitting ? (
-            <span className="flex items-center gap-2">
-              <span
-                className="h-4 w-4 border-2 border-current border-t-transparent rounded-full animate-spin"
-                aria-hidden="true"
-              />
-              Sending...
-            </span>
-          ) : (
-            "Send Message"
-          )}
-        </Button>
+        <div className="space-y-2 pt-1">
+          <Button type="submit" className="w-full">
+            Send Message
+          </Button>
+          <p className="text-center text-xs text-muted-foreground">
+            This opens your email app with the message pre-filled.
+          </p>
+        </div>
       </form>
     </Form>
   );

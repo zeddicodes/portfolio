@@ -9,6 +9,7 @@ interface AnimatedTextProps {
   delay?: number;
   staggerChildren?: number;
   once?: boolean;
+  id?: string;
   as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "span";
 }
 
@@ -18,6 +19,7 @@ export function AnimatedText({
   delay = 0,
   staggerChildren = 0.015,
   once = true,
+  id,
   as: Component = "p",
 }: AnimatedTextProps) {
   const words = text.split(" ");
@@ -58,9 +60,8 @@ export function AnimatedText({
       initial="hidden"
       whileInView="visible"
       viewport={{ once }}
-      className={cn(className)}
     >
-      <Component className="inline-block">
+      <Component id={id} className={cn("inline-block", className)}>
         {words.map((word, index) => (
           <span key={index} className="inline-block whitespace-nowrap">
             {word.split("").map((char, charIndex) => (

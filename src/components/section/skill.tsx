@@ -8,36 +8,36 @@ export function SkillsSection() {
     <Tabs defaultValue="frontend" className="w-full">
       <div className="flex justify-center overflow-x-auto pb-2">
         <TabsList
-          className="flex flex-wrap w-full max-w-2xl light-shadow-sm"
+          className="grid h-auto w-full max-w-xl grid-cols-2 gap-1 border border-border/70 bg-card/70 p-1.5 sm:grid-cols-4"
           aria-label="Skill categories"
         >
-          {Object.keys(skillCategories).map((category) => (
+          {Object.entries(skillCategories).map(([category, { label }]) => (
             <TabsTrigger
               key={category}
               value={category}
-              className="text-xs sm:text-sm whitespace-nowrap"
+              className="whitespace-nowrap py-2 text-xs data-[state=active]:bg-background data-[state=active]:text-foreground sm:text-sm"
             >
-              {skillCategories[category].label}
+              {label}
             </TabsTrigger>
           ))}
         </TabsList>
       </div>
 
       {Object.entries(skillCategories).map(([category, { skills }]) => (
-        <TabsContent key={category} value={category} className="mt-4 sm:mt-6">
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
+        <TabsContent key={category} value={category} className="mt-6">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {skills.map((skill) => (
               <div
                 key={skill.name}
-                className="flex flex-col items-center p-3 sm:p-4 bg-card/80 rounded-lg border border-border/60 shadow-sm hover:shadow-md transition-all duration-200 hover:bg-card hover:-translate-y-1"
+                className="flex items-center gap-3 rounded-lg border border-border/70 bg-card/80 p-3 transition-colors hover:border-primary/50 hover:bg-card sm:p-4"
               >
                 <div
-                  className="p-1.5 sm:p-2 rounded-full bg-primary/10 mb-2 sm:mb-3 light-shadow-sm"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10"
                   aria-hidden="true"
                 >
-                  <skill.icon className="h-5 w-5 text-primary" />
+                  <skill.icon className="h-4 w-4 text-primary" />
                 </div>
-                <h3 className="font-medium text-center text-xs sm:text-sm">
+                <h3 className="text-xs font-medium sm:text-sm">
                   {skill.name}
                 </h3>
               </div>

@@ -1,83 +1,78 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import initThreeScene from "@/constants/three-scene";
+import { Button } from "@/components/ui/button";
 
 export function HeroSection() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    if (canvasRef.current) {
-      const cleanup = initThreeScene(canvasRef.current)
-      return cleanup;
-    }
-  }, []);
-
   return (
     <section
-      className="relative min-h-[80vh] sm:min-h-[90vh] flex items-center overflow-hidden"
+      className="relative isolate flex min-h-[78vh] items-center overflow-hidden"
       aria-labelledby="hero-heading"
     >
-      <canvas
-        ref={canvasRef}
-        className="absolute inset-0 w-full h-full -z-10"
+      <div
+        className="bg-grid pointer-events-none absolute inset-0 -z-10 opacity-70"
         aria-hidden="true"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-b from-background/0 via-background/0 to-background z-0"
+        className="pointer-events-none absolute -top-32 right-[-10%] -z-10 h-[420px] w-[420px] rounded-full bg-primary/15 blur-[120px]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-64 bg-gradient-to-t from-background via-background/70 to-transparent"
         aria-hidden="true"
       />
 
       <div className="container relative z-10">
-        <div className="max-w-2xl space-y-4 sm:space-y-6 p-4 sm:p-6 md:p-0">
+        <div className="max-w-3xl space-y-5 py-6 sm:space-y-6 sm:py-10">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-block rounded-full bg-primary/10 px-3 py-1 sm:px-4 sm:py-1.5 text-xs sm:text-sm font-medium text-primary mb-2 sm:mb-4 light-shadow-sm"
+            transition={{ duration: 0.45 }}
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground"
           >
-            Full-Stack Development
+            <span
+              className="h-1.5 w-1.5 rounded-full bg-primary"
+              aria-hidden="true"
+            />
+            Zeddicodes · Software Studio
           </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            transition={{ duration: 0.5, delay: 0.08 }}
             id="hero-heading"
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter"
           >
-            Full-Stack Developer & Digital Craftsman
+            Web, mobile &amp; desktop software that ships.
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-base sm:text-lg md:text-xl lg:text-2xl text-foreground/90 leading-relaxed"
+            transition={{ duration: 0.5, delay: 0.16 }}
+            className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg md:text-xl"
           >
-            I build exceptional digital experiences for the web and mobile
-            platforms, with a focus on performance, accessibility, and user
-            experience.
+            I&apos;m Odugu Emmanuel Chinagorom, a full-stack engineer in
+            Nigeria. I design and build products end to end — React and Next.js
+            interfaces, React Native apps, and Go and Rust services.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2 sm:pt-4"
+            transition={{ duration: 0.5, delay: 0.24 }}
+            className="flex flex-col gap-3 pt-2 sm:flex-row sm:gap-4 sm:pt-4"
           >
             <Button size="lg" asChild>
               <Link href="/projects">
-                View My Work
-                <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                View Projects
+                <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
               </Link>
             </Button>
             <Button size="lg" variant="outline" asChild>
-              <Link href="/contact">Get In Touch</Link>
+              <Link href="/contact">Get in Touch</Link>
             </Button>
           </motion.div>
         </div>

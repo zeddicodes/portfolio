@@ -54,16 +54,16 @@ export function Timeline() {
               <div className="absolute left-0 top-0 flex items-center justify-center w-8 h-8 rounded-full bg-primary text-primary-foreground font-bold text-sm z-10">
                 {index + 1}
               </div>
-              <Card>
+              <Card className="border-border/70 bg-card/80">
                 <CardContent className="p-4">
-                  <div className="text-sm text-muted-foreground mb-1">
+                  <div className="mb-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
                     {item.period}
                   </div>
-                  <h3 className="font-bold text-lg">{item.title}</h3>
-                  <div className="text-primary font-medium mb-2">
+                  <h3 className="text-lg font-semibold">{item.title}</h3>
+                  <div className="mb-2 font-medium text-primary">
                     {item.company}
                   </div>
-                  <p className="text-muted-foreground text-sm">
+                  <p className="text-sm text-muted-foreground">
                     {item.description}
                   </p>
                 </CardContent>
@@ -76,13 +76,13 @@ export function Timeline() {
                 index % 2 === 0 ? "md:pr-8 md:text-right" : "md:pl-8"
               }`}
             >
-              <Card>
+              <Card className="border-border/70 bg-card/80">
                 <CardContent className="p-6">
-                  <div className="text-sm text-muted-foreground mb-1">
+                  <div className="mb-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
                     {item.period}
                   </div>
-                  <h3 className="font-bold text-lg">{item.title}</h3>
-                  <div className="text-primary font-medium mb-2">
+                  <h3 className="text-lg font-semibold">{item.title}</h3>
+                  <div className="mb-2 font-medium text-primary">
                     {item.company}
                   </div>
                   <p className="text-muted-foreground">{item.description}</p>

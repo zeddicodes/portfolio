@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { BrandLogo } from "@/components/brand-logo";
 import { ThemeToggle } from "./theme/toggler";
 
 const navItems = [
@@ -20,16 +21,9 @@ export function Header() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 light-shadow-sm">
-      <div className="container flex h-16 sm:h-18 items-center justify-between">
-        <Link
-          href="/"
-          className="zeddicodes-logo"
-          aria-label="Zeddicodes - Home"
-        >
-          <span className="highlight">Zeddi</span>
-          <span>codes</span>
-        </Link>
+    <header className="sticky top-0 z-40 w-full border-b border-border/80 bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
+      <div className="container flex h-16 items-center justify-between sm:h-[4.5rem]">
+        <BrandLogo priority />
 
         <nav
           className="hidden md:flex gap-4 lg:gap-6"
@@ -40,9 +34,9 @@ export function Header() {
               key={item.href}
               href={item.href}
               className={cn(
-                "text-sm font-medium transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 px-2 lg:px-3 py-1.5 lg:py-2 rounded-md",
+                "text-sm font-medium transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background px-2 lg:px-3 py-1.5 lg:py-2 rounded-md",
                 pathname === item.href
-                  ? "text-primary font-semibold bg-primary/10 light-shadow-sm"
+                  ? "bg-primary/15 font-semibold text-foreground"
                   : "text-foreground hover:bg-muted"
               )}
               aria-current={pathname === item.href ? "page" : undefined}
@@ -74,7 +68,10 @@ export function Header() {
       </div>
 
       {mobileMenuOpen && (
-        <div id="mobile-menu" className="md:hidden container py-4 border-t">
+        <div
+          id="mobile-menu"
+          className="md:hidden container py-4 border-t border-border/80"
+        >
           <nav
             className="flex flex-col space-y-3"
             aria-label="Mobile Navigation"
@@ -84,9 +81,9 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "text-sm font-medium transition-colors hover:text-primary p-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                  "text-sm font-medium transition-colors hover:text-primary p-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                   pathname === item.href
-                    ? "text-primary font-semibold bg-primary/10 light-shadow-sm"
+                    ? "bg-primary/15 font-semibold text-foreground"
                     : "text-foreground"
                 )}
                 onClick={() => setMobileMenuOpen(false)}

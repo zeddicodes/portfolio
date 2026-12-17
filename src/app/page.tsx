@@ -10,72 +10,78 @@ import { ContactCta } from "@/components/contact-cta";
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col">
       <HeroSection />
 
-      <AnimatedSection
-        animation="slide"
-        className="container py-12 md:py-24 space-y-8"
-      >
-        <div className="flex flex-col items-center text-center space-y-4">
-          <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm font-medium text-primary shimmer">
-            My Expertise
-          </div>
+      <AnimatedSection animation="slide" className="container py-12 md:py-20">
+        <div className="flex flex-col items-center space-y-4 text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+            <span
+              className="h-1.5 w-1.5 rounded-full bg-primary"
+              aria-hidden="true"
+            />
+            Stack
+          </span>
           <AnimatedText
-            text="Full-Stack Development Skills"
+            text="The stack I build with"
             as="h2"
-            className="text-3xl font-bold tracking-tighter sm:text-5xl"
+            className="text-3xl tracking-tight sm:text-4xl md:text-5xl"
           />
-          <p className="max-w-[700px] text-muted-foreground md:text-xl slide-up">
-            Specialized in building complete solutions from front-end to
-            back-end with a focus on performance and user experience.
+          <p className="slide-up max-w-[680px] text-muted-foreground md:text-lg">
+            Tools I use across web, mobile and backend — each one exercised in
+            projects you can browse here.
           </p>
         </div>
 
-        <SkillsSection />
+        <div className="mt-8 sm:mt-10">
+          <SkillsSection />
+        </div>
 
-        <div className="flex justify-center mt-8">
-          <Link href="/about">
-            <Button variant="outline" className="group hover-lift">
+        <div className="mt-8 flex justify-center">
+          <Button variant="outline" className="hover-lift" asChild>
+            <Link href="/about">
               More About Me
-              <ArrowRight
-                className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1"
-                aria-hidden="true"
-              />
-            </Button>
-          </Link>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </Button>
         </div>
       </AnimatedSection>
 
-      <AnimatedSection animation="fade" className="bg-muted py-12 md:py-24">
-        <div className="container space-y-8">
-          <div className="flex flex-col items-center text-center space-y-4">
-            <div className="inline-block rounded-lg bg-background px-3 py-1 text-sm font-medium text-primary shimmer">
+      <AnimatedSection
+        animation="fade"
+        className="border-y border-border/70 bg-muted py-12 md:py-20"
+      >
+        <div className="container">
+          <div className="flex flex-col items-center space-y-4 text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+              <span
+                className="h-1.5 w-1.5 rounded-full bg-primary"
+                aria-hidden="true"
+              />
               Featured Work
-            </div>
+            </span>
             <AnimatedText
-              text="Recent Projects"
+              text="Selected projects"
               as="h2"
-              className="text-3xl font-bold tracking-tighter sm:text-5xl"
+              className="text-3xl tracking-tight sm:text-4xl md:text-5xl"
             />
-            <p className="max-w-[700px] text-muted-foreground md:text-xl slide-up">
-              A selection of my recent work across web, mobile, and end-to-end
-              development.
+            <p className="slide-up max-w-[680px] text-muted-foreground md:text-lg">
+              A few things I&apos;ve designed, built and shipped — across web,
+              mobile and backend.
             </p>
           </div>
 
-          <ProjectsShowcase />
+          <div className="mt-8 sm:mt-10">
+            <ProjectsShowcase />
+          </div>
 
-          <div className="flex justify-center mt-8">
-            <Link href="/projects">
-              <Button className="group hover-lift">
+          <div className="mt-8 flex justify-center">
+            <Button className="hover-lift" asChild>
+              <Link href="/projects">
                 View All Projects
-                <ArrowRight
-                  className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </Button>
-            </Link>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
           </div>
         </div>
       </AnimatedSection>

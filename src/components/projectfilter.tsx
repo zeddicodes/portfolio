@@ -4,93 +4,59 @@ import { useState, useEffect, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
-import { Project, projects } from "@/constants/projectData";
+import {
+  type Project,
+  type ProjectCategory,
+  projects,
+} from "@/constants/projectData";
 
-const categories = ["All", "Web", "Mobile", "Backend"];
-
-// Category mapping for filtering
-const categoryFilters: Record<string, (project: Project) => boolean> = {
-  all: () => true,
-  web: (project) =>
-    project.technologies.some((tech) =>
-      ["next.js", "react", "tailwind css", "vite"].some((t) =>
-        tech.toLowerCase().includes(t)
-      )
-    ) || project.description.toLowerCase().includes("web"),
-  mobile: (project) =>
-    project.technologies.some((tech) =>
-      ["react native", "flutter", "expo", "dart"].some((t) =>
-        tech.toLowerCase().includes(t)
-      )
-    ) || project.description.toLowerCase().includes("mobile"),
-  backend: (project) =>
-    project.technologies.some((tech) =>
-      [
-        "rust",
-        "go",
-        "postgresql",
-        "supabase",
-        "prisma",
-        "cloudflare workers",
-      ].some((t) => tech.toLowerCase().includes(t))
-    ) || project.description.toLowerCase().includes("backend"),
-};
+const categories: { key: "all" | ProjectCategory; label: string }[] = [
+  { key: "all", label: "All" },
+  { key: "web", label: "Web" },
+  { key: "mobile", label: "Mobile" },
+  { key: "backend", label: "Backend" },
+];
 
 interface ProjectFilterProps {
   onFilterChange?: (filteredProjects: Project[]) => void;
 }
 
 export function ProjectFilter({ onFilterChange }: ProjectFilterProps) {
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [activeCategory, setActiveCategory] =
+    useState<(typeof categories)[number]["key"]>("all");
   const [searchTerm, setSearchTerm] = useState("");
 
-  const processedProjects = useMemo(
-    () =>
-      projects.map((project) => ({
-        ...project,
-        titleLower: project.title.toLowerCase(),
-        descriptionLower: project.description.toLowerCase(),
-        technologiesLower: project.technologies.map((tech) =>
-          tech.toLowerCase()
-        ),
-      })),
-    []
-  );
-
-  // Filter projects
   const filteredProjects = useMemo(() => {
-    const categoryKey = activeCategory.toLowerCase();
-    const filterFn = categoryFilters[categoryKey] || (() => true);
+    const query = searchTerm.trim().toLowerCase();
 
-    return processedProjects.filter((project) => {
-      // Category filter
-      const categoryMatch = filterFn(project);
+    return projects.filter((project) => {
+      const categoryMatch =
+        activeCategory === "all" ||
+        project.categories.includes(activeCategory);
 
-      // Search filter
       const searchMatch =
-        searchTerm === "" ||
-        project.titleLower.includes(searchTerm.toLowerCase()) ||
-        project.descriptionLower.includes(searchTerm.toLowerCase()) ||
-        project.technologiesLower.some((tech) =>
-          tech.includes(searchTerm.toLowerCase())
+        query === "" ||
+        project.title.toLowerCase().includes(query) ||
+        project.description.toLowerCase().includes(query) ||
+        project.technologies.some((tech) =>
+          tech.toLowerCase().includes(query)
         );
 
       return categoryMatch && searchMatch;
     });
-  }, [activeCategory, searchTerm, processedProjects]);
+  }, [activeCategory, searchTerm]);
 
-  // Filter projects when category or search term changes
-  // Notify parent and update local state
   useEffect(() => {
-    if (onFilterChange) {
-      onFilterChange(filteredProjects);
-    }
+    onFilterChange?.(filteredProjects);
   }, [filteredProjects, onFilterChange]);
 
   return (
     <div className="space-y-4">
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+        <Search
+          className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+          aria-hidden="true"
+        />
         <Input
           placeholder="Search projects..."
           className="pl-10"
@@ -100,25 +66,25 @@ export function ProjectFilter({ onFilterChange }: ProjectFilterProps) {
         />
       </div>
 
-      <div className="flex flex-wrap gap-2 overflow-x-auto pb-2">
+      <div className="flex flex-wrap gap-2 pb-2">
         {categories.map((category) => (
           <Button
-            key={category}
-            variant={activeCategory === category ? "default" : "outline"}
+            key={category.key}
+            variant={activeCategory === category.key ? "default" : "outline"}
             size="sm"
-            onClick={() => setActiveCategory(category)}
-            className="text-xs sm:text-sm whitespace-nowrap"
-            aria-pressed={activeCategory === category}
+            onClick={() => setActiveCategory(category.key)}
+            className="whitespace-nowrap text-xs sm:text-sm"
+            aria-pressed={activeCategory === category.key}
           >
-            {category}
+            {category.label}
           </Button>
         ))}
       </div>
 
-      <p className="text-xs sm:text-sm text-muted-foreground">
+      <p className="text-xs text-muted-foreground sm:text-sm">
         {filteredProjects.length === 0
           ? "No projects found."
-          : `Found ${filteredProjects.length} project${
+          : `Showing ${filteredProjects.length} project${
               filteredProjects.length !== 1 ? "s" : ""
             }`}
       </p>

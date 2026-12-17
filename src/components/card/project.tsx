@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ExternalLink, Github } from "lucide-react";
@@ -12,101 +11,79 @@ import { Project } from "@/constants/projectData";
 
 interface ProjectCardProps {
   project: Project;
-  isHovered?: boolean;
   index?: number;
 }
 
 export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
-  const [isImageHovered, setIsImageHovered] = useState(false);
-
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.4, delay: index * 0.06 }}
+      className="h-full"
     >
-      <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg border border-border/60 bg-card/80 hover:bg-card group">
-        <div
-          className="relative h-40 sm:h-48 md:h-56 overflow-hidden"
-          onMouseEnter={() => setIsImageHovered(true)}
-          onMouseLeave={() => setIsImageHovered(false)}
-        >
+      <Card className="group flex h-full flex-col overflow-hidden border-border/70 bg-card/80 transition-colors hover:border-primary/40">
+        <div className="relative h-44 overflow-hidden border-b border-border/70 sm:h-48">
           <Image
-            src={project.image || "/placeholder.svg"}
-            alt={`Screenshot of ${project.title} project`}
+            src={project.image}
+            alt={`${project.title} project cover`}
             fill
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-            style={{
-              transform: isImageHovered ? "scale(1.05)" : "scale(1)",
-            }}
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
         </div>
-        <CardContent className="p-4 sm:p-6">
-          <div className="flex flex-wrap gap-1 sm:gap-2 mb-2 sm:mb-3">
+        <CardContent className="flex-1 p-5 sm:p-6">
+          <div className="mb-3 flex flex-wrap gap-1.5">
             {project.technologies.slice(0, 3).map((tech) => (
               <Badge
                 key={tech}
-                variant="secondary"
-                className="bg-secondary/70 text-secondary-foreground font-medium text-xs"
+                variant="outline"
+                className="border-border/80 bg-background/50 px-2.5 py-0.5 font-medium text-muted-foreground"
               >
                 {tech}
               </Badge>
             ))}
             {project.technologies.length > 3 && (
-              <Badge variant="outline" className="bg-background text-xs">
+              <Badge
+                variant="outline"
+                className="border-border/80 bg-background/50 px-2.5 py-0.5 font-medium text-muted-foreground"
+              >
                 +{project.technologies.length - 3}
-                <span className="sr-only">more technologies</span>
+                <span className="sr-only"> more technologies</span>
               </Badge>
             )}
           </div>
-          <motion.h3
-            className="text-base sm:text-xl font-bold mb-1 sm:mb-2 animated-underline"
-            whileHover={{ x: 5 }}
-            transition={{ type: "spring", stiffness: 300 }}
-          >
+          <h3 className="animated-underline text-lg font-semibold sm:text-xl">
             {project.title}
-          </motion.h3>
-          <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2">
+          </h3>
+          <p className="mt-2 text-sm text-muted-foreground">
             {project.description}
           </p>
         </CardContent>
-        <CardFooter className="px-4 sm:px-6 py-3 sm:py-4 border-t flex justify-between bg-muted/20">
+        <CardFooter className="flex items-center justify-between gap-2 border-t border-border/70 bg-background/30 px-4 py-3 sm:px-5">
           {project.demoUrl && (
-            <Button
-              variant="ghost"
-              size="sm"
-              asChild
-              className="hover:bg-background/80 group text-xs sm:text-sm"
-            >
+            <Button variant="ghost" size="sm" asChild>
               <Link
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`Open ${project.title} live demo`}
               >
-                <ExternalLink
-                  className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2 group-hover:scale-110 transition-transform"
-                  aria-hidden="true"
-                />
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 Demo
               </Link>
             </Button>
           )}
           {project.githubUrl && (
-            <Button
-              variant="ghost"
-              size="sm"
-              asChild
-              className="hover:bg-background/80 group text-xs sm:text-sm"
-            >
+            <Button variant="ghost" size="sm" asChild className="ml-auto">
               <Link
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`View ${project.title} source code`}
               >
-                <Github
-                  className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2 group-hover:scale-110 transition-transform"
-                  aria-hidden="true"
-                />
+                <Github className="h-4 w-4" aria-hidden="true" />
                 Code
               </Link>
             </Button>

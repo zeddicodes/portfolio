@@ -5,52 +5,58 @@ import contacts from "@/constants/contacts";
 export function ContactInfo() {
   return (
     <div className="space-y-4">
-      <Card className="border-border/60 hover:shadow-md transition-all duration-200 bg-card/90">
-        <CardContent className="p-4 sm:p-6 flex items-start space-x-3 sm:space-x-4">
-          <div className="bg-primary/10 p-2 sm:p-3 rounded-full light-shadow-sm flex-shrink-0">
-            <MapPin className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
+      <Card className="border-border/70 bg-card/80 transition-colors hover:border-primary/40">
+        <CardContent className="flex items-start gap-4 p-4 sm:p-6">
+          <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+            <MapPin className="h-5 w-5 text-primary" aria-hidden="true" />
           </div>
           <div>
-            <h3 className="font-bold">Location</h3>
-            <p className="text-muted-foreground text-sm sm:text-base">
-              {contacts.location}
-            </p>
-            <p className="text-muted-foreground text-sm sm:text-base">
-              {contacts.country}
+            <h3 className="text-base font-semibold">Location</h3>
+            <p className="text-muted-foreground">
+              {contacts.location}, {contacts.country}
             </p>
           </div>
         </CardContent>
       </Card>
 
-      <Card className="border-border/60 hover:shadow-md transition-all duration-200 bg-card/90">
-        <CardContent className="p-4 sm:p-6 flex items-start space-x-3 sm:space-x-4">
-          <div className="bg-primary/10 p-2 sm:p-3 rounded-full light-shadow-sm flex-shrink-0">
-            <Mail className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
+      <Card className="border-border/70 bg-card/80 transition-colors hover:border-primary/40">
+        <CardContent className="flex items-start gap-4 p-4 sm:p-6">
+          <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+            <Mail className="h-5 w-5 text-primary" aria-hidden="true" />
           </div>
-          <div>
-            <h3 className="font-bold">Email</h3>
-            <p className="text-muted-foreground text-sm sm:text-base break-words">
+          <div className="min-w-0">
+            <h3 className="text-base font-semibold">Email</h3>
+            <a
+              href={`mailto:${contacts.email.primary}`}
+              className="block break-words text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline sm:text-base"
+            >
               {contacts.email.primary}
-            </p>
-            <p className="text-muted-foreground text-sm sm:text-base break-words">
+            </a>
+            <a
+              href={`mailto:${contacts.email.secondary}`}
+              className="block break-words text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline sm:text-base"
+            >
               {contacts.email.secondary}
-            </p>
+            </a>
           </div>
         </CardContent>
       </Card>
 
-      <Card className="border-border/60 hover:shadow-md transition-all duration-200 bg-card/90">
-        <CardContent className="p-4 sm:p-6 flex items-start space-x-3 sm:space-x-4">
-          <div className="bg-primary/10 p-2 sm:p-3 rounded-full light-shadow-sm flex-shrink-0">
-            <Phone className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
+      <Card className="border-border/70 bg-card/80 transition-colors hover:border-primary/40">
+        <CardContent className="flex items-start gap-4 p-4 sm:p-6">
+          <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+            <Phone className="h-5 w-5 text-primary" aria-hidden="true" />
           </div>
           <div>
-            <h3 className="font-bold">Phone</h3>
-            <p className="text-muted-foreground text-sm sm:text-base">
+            <h3 className="text-base font-semibold">Phone</h3>
+            <a
+              href={`tel:${contacts.phone.replace(/\s+/g, "")}`}
+              className="block text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+            >
               {contacts.phone}
-            </p>
-            <p className="text-muted-foreground text-sm sm:text-base">
-              Mon-Fri, 9am-5pm GMT
+            </a>
+            <p className="text-muted-foreground">
+              Mon–Fri, 9am–5pm WAT
             </p>
           </div>
         </CardContent>

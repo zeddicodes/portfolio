@@ -5,8 +5,8 @@ const contacts = {
     secondary: "emmanuelztrd@gmail.com",
   },
 
-  phone: "+234 (8)108700025",
-  location: "ENUGU",
+  phone: "+234 810 870 0025",
+  location: "Enugu",
   country: "Nigeria",
 };
 

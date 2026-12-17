@@ -2,15 +2,9 @@ import ProjectsPageClient from "@/components/projectsPage";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Projects | Zeddicodes Portfolio",
+  title: "Projects",
   description:
-    "Explore my projects across web, mobile, and end-to-end development",
-  keywords: [
-    "web development",
-    "mobile apps",
-    "full-stack projects",
-    "portfolio",
-  ],
+    "Projects by Zeddicodes — web, mobile and backend work built by Odugu Emmanuel Chinagorom.",
 };
 
 export default function ProjectsPage() {
