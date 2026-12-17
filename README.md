@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio
 
-## Getting Started
+Personal portfolio and project showcase for **Odugu Emmanuel Chinagorom** — full-stack engineer and founder of [Zeddicodes](https://github.com/zeddi-codes).
 
-First, run the development server:
+Built with Next.js 15, React 19, Tailwind CSS, Framer Motion and Three.js.
+
+## What's inside
+
+- Animated hero, skills and project sections
+- Project showcase with filtering
+- About, projects and contact pages
+- Light/dark theming via `next-themes`
+- Motion and scroll effects with Framer Motion
+- Three.js background scene
+- Contact form with React Hook Form + Zod validation
+- Radix UI primitives (tabs, select, toast, dropdown, label)
+
+## Stack
+
+| Layer | Tools |
+| --- | --- |
+| Framework | Next.js 15 (App Router), React 19, TypeScript |
+| Styling | Tailwind CSS, `tailwindcss-animate`, `clsx`, `tailwind-merge` |
+| UI | Radix UI, Lucide icons, shadcn-style components |
+| Motion | Framer Motion, Three.js |
+| Forms | React Hook Form, Zod |
+
+## Routes
+
+| Path | Page |
+| --- | --- |
+| `/` | Home — hero, skills, featured work, testimonials, contact CTA |
+| `/about` | Background and experience |
+| `/projects` | All projects |
+| `/contact` | Contact |
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build
+npm start
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+  app/            routes, layout, global styles
+  components/     sections, UI and motion components
+  components/ui/  shadcn-style primitives
+  constants/      skills, projects, socials, themes, Three.js scene
+  hooks/          shared hooks
+  lib/            utilities
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Contact
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- GitHub: [@zeddicodes](https://github.com/zeddicodes)
+- LinkedIn: [odugu-chinagorom](https://www.linkedin.com/in/odugu-chinagorom)
+- Email: [emmanuelforchinagorom@gmail.com](mailto:emmanuelforchinagorom@gmail.com)
