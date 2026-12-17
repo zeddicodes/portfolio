@@ -80,5 +80,5 @@ public/
 
 - GitHub: [@zeddicodes](https://github.com/zeddicodes)
 - LinkedIn: [odugu-chinagorom](https://www.linkedin.com/in/odugu-chinagorom)
-- X: [@nexGenCodes](https://x.com/nexGenCodes)
+- X: [@zeddicodes](https://x.com/zeddicodes)
 - Email: [emmanuelforchinagorom@gmail.com](mailto:emmanuelforchinagorom@gmail.com)

@@ -88,7 +88,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    creator: "@nexGenCodes",
+    creator: "@zeddicodes",
     title: "Zeddicodes — Web, mobile & desktop software",
     description,
     images: ["/og.png"],

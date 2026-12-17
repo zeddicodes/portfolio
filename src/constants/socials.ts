@@ -13,7 +13,7 @@ const socials = [
   },
   {
     name: "X",
-    href: "https://x.com/nexGenCodes",
+    href: "https://x.com/zeddicodes",
     icon: Twitter,
   },
 ];
