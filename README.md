@@ -2,6 +2,8 @@
 
 Personal portfolio and project showcase for **Odugu Emmanuel Chinagorom** — full-stack engineer and founder of [Zeddicodes](https://github.com/zeddi-codes).
 
+**Live:** [porfolio-ochre-seven.vercel.app](https://porfolio-ochre-seven.vercel.app/)
+
 Built with Next.js 15, React 19, Tailwind CSS, Framer Motion and Three.js.
 
 ## What's inside
