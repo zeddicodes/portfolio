@@ -81,4 +81,5 @@ public/
 - GitHub: [@zeddicodes](https://github.com/zeddicodes)
 - LinkedIn: [odugu-chinagorom](https://www.linkedin.com/in/odugu-chinagorom)
 - X: [@zeddicodes](https://x.com/zeddicodes)
+- Instagram: [@zeddicodes](https://instagram.com/zeddicodes)
 - Email: [emmanuelforchinagorom@gmail.com](mailto:emmanuelforchinagorom@gmail.com)
